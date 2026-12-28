@@ -12,6 +12,7 @@ class GapReport:
     matched: list[str]
     missing: list[str]
     learning_order: list[str]
+    unknown: list[str]
 
 
 def _normalize_token(text: str) -> str:
@@ -75,7 +76,7 @@ def analyze_gap(user_skills: list[str], role: str, catalog: dict) -> GapReport:
     if role not in roles:
         raise KeyError(f"Unknown role: {role}")
 
-    have_ids, _ = normalize_skills(user_skills, skills)
+    have_ids, unknown = normalize_skills(user_skills, skills)
     required_ids = set(roles[role])
 
     matched = sorted(required_ids & have_ids)
@@ -84,7 +85,8 @@ def analyze_gap(user_skills: list[str], role: str, catalog: dict) -> GapReport:
 
     return GapReport(
         role=role,
-        matched=sorted(matched),
+        matched=matched,
         missing=sorted(missing_set),
         learning_order=learning_order,
+        unknown=unknown,
     )
