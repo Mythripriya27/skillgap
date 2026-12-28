@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "python": { "name": "Python", "aliases": ["py"], "prereqs": [] },
+    "git": { "name": "Git", "aliases": ["github"], "prereqs": [] },
+    "sql": { "name": "SQL", "aliases": ["postgresql", "postgres"], "prereqs": [] },
+    "fastapi": { "name": "FastAPI", "aliases": ["rest api"], "prereqs": ["python"] },
+    "docker": { "name": "Docker", "aliases": ["containers"], "prereqs": ["git"] }
+  },
+  "roles": {
+    "backend_junior": ["python", "git", "sql", "fastapi", "docker"]
+  }
+}
