@@ -1,9 +1,0 @@
-README.md
-pyproject.toml
-src/skillgap/__init__.py
-src/skillgap.egg-info/PKG-INFO
-src/skillgap.egg-info/SOURCES.txt
-src/skillgap.egg-info/dependency_links.txt
-src/skillgap.egg-info/requires.txt
-src/skillgap.egg-info/top_level.txt
-tests/test_smoke.py
