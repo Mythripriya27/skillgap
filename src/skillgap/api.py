@@ -5,13 +5,15 @@ from dataclasses import asdict
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from skillgap.analyzer import analyze_gap, load_catalog
 
 DEFAULT_CATALOG_PATH = Path(__file__).resolve().parents[2] / "data" / "sample_skills.json"
+STATIC_DIR = Path(__file__).resolve().parent / "static"
 
-app = FastAPI(title="SkillGap API", version="0.1.0")
+app = FastAPI(title="SkillGap", version="0.1.0")
 
 
 class AnalyzeRequest(BaseModel):
@@ -34,9 +36,20 @@ def _get_catalog() -> dict:
     return load_catalog(catalog_path)
 
 
+@app.get("/", include_in_schema=False)
+def index() -> FileResponse:
+    return FileResponse(STATIC_DIR / "index.html")
+
+
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/roles")
+def list_roles() -> dict[str, list[str]]:
+    catalog = _get_catalog()
+    return {"roles": sorted(catalog.get("roles", {}).keys())}
 
 
 @app.post("/analyze", response_model=AnalyzeResponse)
